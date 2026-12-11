@@ -771,7 +771,12 @@ if __name__ == "__main__":
         # The bot-testing-area tournament contains all question types and is
         # the recommended target for smoke-testing your bot.
         # https://www.metaculus.com/tournament/bot-testing-area/
-        template_bot.skip_previously_forecasted_questions = False
+        # Changed 2026-12-11 (was False in the template): with the free
+        # OpenRouter tier capped at 50 requests/day, re-forecasting already
+        # published questions burned the whole quota before reaching the
+        # unanswered ones. Skip previously forecasted questions so each
+        # daily run spends its quota on questions still missing a forecast.
+        template_bot.skip_previously_forecasted_questions = True
         forecast_reports = asyncio.run(
             template_bot.forecast_on_tournament(
                 "bot-testing-area", return_exceptions=True
