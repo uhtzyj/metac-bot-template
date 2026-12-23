@@ -720,14 +720,14 @@ if __name__ == "__main__":
         extra_metadata_in_explanation=True,
         llms={
             "default": GeneralLlm(
-                model="openrouter/z-ai/glm-5.3:free",
+                model="openrouter/google/gemma-4-31b-it:free",
                 temperature=0.3,
                 timeout=120,
                 allowed_tries=2,
             ),
-            "summarizer": "openrouter/z-ai/glm-5.3:free",
-            "researcher": "openrouter/z-ai/glm-5.3:free",
-            "parser": "openrouter/z-ai/glm-5.3:free",
+            "summarizer": "openrouter/google/gemma-4-31b-it:free",
+            "researcher": "openrouter/google/gemma-4-31b-it:free",
+            "parser": "openrouter/google/gemma-4-31b-it:free",
         },
     )
 
