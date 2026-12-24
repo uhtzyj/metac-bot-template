@@ -718,16 +718,41 @@ if __name__ == "__main__":
         folder_to_save_reports_to=None,
         skip_previously_forecasted_questions=True,
         extra_metadata_in_explanation=True,
+        # allowed_tries=5 (was effectively 2 for every role: explicit on
+        # "default", SDK default on the string roles). forecasting-tools
+        # retries each invoke with random exponential backoff
+        # (wait_random_exponential: multiplier=10, min=5s, max=60s), so
+        # 5 tries spread one call over up to ~3 minutes of waiting
+        # (caps 20/40/60/60s). Added 2026-12-24 after 4 straight
+        # tournament runs died on OpenRouter upstream 429
+        # ("temporarily rate-limited upstream", shared free pool) with
+        # only one short retry. Whether a failed upstream-429 request
+        # counts toward the 50/day free cap is disputed (OpenRouter FAQ
+        # says failed attempts count; one Nov 2026 empirical test found
+        # upstream 429s did not move the counter), so tries are capped
+        # at 5 rather than higher to bound worst-case quota burn.
         llms={
             "default": GeneralLlm(
                 model="openrouter/google/gemma-4-31b-it:free",
                 temperature=0.3,
                 timeout=120,
-                allowed_tries=2,
+                allowed_tries=5,
             ),
-            "summarizer": "openrouter/google/gemma-4-31b-it:free",
-            "researcher": "openrouter/google/gemma-4-31b-it:free",
-            "parser": "openrouter/google/gemma-4-31b-it:free",
+            "summarizer": GeneralLlm(
+                model="openrouter/google/gemma-4-31b-it:free",
+                timeout=120,
+                allowed_tries=5,
+            ),
+            "researcher": GeneralLlm(
+                model="openrouter/google/gemma-4-31b-it:free",
+                timeout=120,
+                allowed_tries=5,
+            ),
+            "parser": GeneralLlm(
+                model="openrouter/google/gemma-4-31b-it:free",
+                timeout=120,
+                allowed_tries=5,
+            ),
         },
     )
 
