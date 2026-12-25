@@ -733,23 +733,23 @@ if __name__ == "__main__":
         # at 5 rather than higher to bound worst-case quota burn.
         llms={
             "default": GeneralLlm(
-                model="openrouter/google/gemma-4-31b-it:free",
+                model="openrouter/prime-intellect/intellect-4:free",
                 temperature=0.3,
                 timeout=120,
                 allowed_tries=5,
             ),
             "summarizer": GeneralLlm(
-                model="openrouter/google/gemma-4-31b-it:free",
+                model="openrouter/prime-intellect/intellect-4:free",
                 timeout=120,
                 allowed_tries=5,
             ),
             "researcher": GeneralLlm(
-                model="openrouter/google/gemma-4-31b-it:free",
+                model="openrouter/prime-intellect/intellect-4:free",
                 timeout=120,
                 allowed_tries=5,
             ),
             "parser": GeneralLlm(
-                model="openrouter/google/gemma-4-31b-it:free",
+                model="openrouter/prime-intellect/intellect-4:free",
                 timeout=120,
                 allowed_tries=5,
             ),
